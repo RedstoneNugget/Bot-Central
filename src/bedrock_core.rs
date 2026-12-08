@@ -323,13 +323,16 @@ async fn run(
                         }
                         P::InventoryContentPacket(ic) => {
                             if let Some(o) = &open && ic.inventory_id as i64 == o.container_id.0 as i64 {
-                                chest = ic.slots.iter().map(|s| slot_view(s, &item_names)).collect();
+                                chest = ic.slots.iter().take(256).map(|s| slot_view(s, &item_names)).collect();
                                 state::set_window(name, Some(chest_window(&chest_title, &chest)));
                             }
                         }
                         P::InventorySlotPacket(s) => {
                             if let Some(o) = &open && s.container_id as i64 == o.container_id.0 as i64 {
                                 let i = s.slot as usize;
+                                if i >= 256 {
+                                    continue; // no real window is this big; ignore bogus indices
+                                }
                                 if chest.len() <= i {
                                     chest.resize(i + 1, None);
                                 }

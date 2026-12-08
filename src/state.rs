@@ -142,7 +142,8 @@ pub static TEST_MODE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicB
 pub static CONSOLE_LOG: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 pub fn log(name: &str, msg: impl Into<String>) {
-    let msg: String = msg.into();
+    // server text may contain control characters (e.g. terminal escapes): drop them
+    let msg: String = msg.into().chars().filter(|c| !c.is_control()).collect();
     if TEST_MODE.load(std::sync::atomic::Ordering::Relaxed) || CONSOLE_LOG.load(std::sync::atomic::Ordering::Relaxed) {
         println!("[{name}] {msg}");
     }
