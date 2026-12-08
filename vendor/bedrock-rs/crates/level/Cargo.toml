@@ -1,0 +1,54 @@
+[package]
+name = "bedrock_level"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+deny-unknown-fields = []
+default = ["deny-unknown-fields"]
+
+[[bench]]
+name = "subchunk"
+harness = false
+
+[[bench]]
+name = "unpack"
+harness = false
+
+[dependencies]
+leveldb = { git = "https://github.com/bedrock-crustaceans/leveldb" }
+miniz_oxide = { version = "0.9" }
+
+bedrock_shared = { path = "../shared" }
+nbtx.workspace = true
+# The NBT derive of `nbtx` expands to this crate's paths, so a crate that uses it needs it.
+facet.workspace = true
+# `nbtx::Value::String` and `Compound` keys are raw bytes (`bstr::BString`).
+bstr.workspace = true
+# Order-preserving map for `BlockDef::states`.
+indexmap.workspace = true
+
+thiserror.workspace = true
+byteorder.workspace = true
+bytemuck.workspace = true
+smallvec = "1.16"
+rustc-hash = "2.1"
+nohash-hasher = "0.2"
+paste.workspace = true
+
+[dev-dependencies]
+tar.workspace = true
+flate2.workspace = true
+tempfile.workspace = true
+criterion.workspace = true
+proptest.workspace = true
+# Parses the test-fixture index (`tests/fixtures/index.json`).
+bedrock_addon_json = { path = "../addon/json" }

@@ -1,0 +1,35 @@
+[package]
+name = "xtask"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+# `span-locations`: a definition error is reported with the line and column of its span.
+proc-macro2 = { workspace = true, features = ["span-locations"] }
+quote.workspace = true
+syn = { workspace = true, features = ["full"] }
+prettyplease = "0.3"
+# `addon-features` reads the family crates' manifests and the composing crate's.
+toml = { version = "1.2", default-features = false, features = ["std", "parse", "serde"] }
+# `script-meta` parses the game's metadata files with the strict model of the script family.
+bedrock_addon_core = { path = "../crates/addon/core" }
+bedrock_addon_family_script = { path = "../crates/addon/families/script" }
+# `generate-palette` and `diff-oracle`: the vanilla block/biome tables and the oracle diff.
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+bedrock_level = { path = "../crates/level" }
+nbtx.workspace = true
+
+[dev-dependencies]
+# The one line of a skipped corpus test (`corpus::skipped`); it builds core with no feature
+# beyond the ones above.
+bedrock_addon_test_support = { path = "../crates/addon/test_support" }
+# The tree the protocol generator's edge reads and writes, in a test.
+tempfile.workspace = true

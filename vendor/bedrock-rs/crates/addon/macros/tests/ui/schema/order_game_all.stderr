@@ -1,0 +1,11 @@
+error[E0080]: evaluation panicked: `order = "game"`: the enum's `ALL` leaves out a variant
+ --> tests/ui/schema/order_game_all.rs:3:10
+  |
+3 | #[derive(Schema)]
+  |          ^^^^^^ evaluation of `_` failed here
+
+error[E0080]: evaluation panicked: `order = "game"`: the enum's `ALL` names a variant twice
+  --> tests/ui/schema/order_game_all.rs:16:10
+   |
+16 | #[derive(Schema)]
+   |          ^^^^^^ evaluation of `_` failed here

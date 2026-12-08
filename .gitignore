@@ -1,0 +1,6 @@
+/target
+
+# personal data written next to the program – never commit these
+accounts.json
+bots.json
+servers.json

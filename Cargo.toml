@@ -1,0 +1,38 @@
+[package]
+name = "bot-central"
+version = "1.0.0"
+edition = "2024"
+
+[dependencies]
+png = "0.18"
+nbtx = { git = "https://github.com/bedrock-crustaceans/nbtx" }
+nethernet-tokio = { git = "https://github.com/bedrock-crustaceans/nethernet", branch = "main" }
+p384 = { version = "0.14", features = ["ecdsa"] }
+azalea = { git = "https://github.com/azalea-rs/azalea" }
+bedrock = { path = "vendor/bedrock-rs/bedrock", features = ["protocol", "network", "network-tokio", "network-nethernet-tokio", "auth", "protocol-v2225", "protocol-v2259"] }
+eframe = { version = "0.38.0", features = ["glow"] }
+tokio = { version = "1.54.1", features = ["full"] }
+uuid = { version = "1", features = ["v4"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+eyre = "0.6"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "json", "form"] }
+p256 = { version = "0.14", features = ["ecdsa"] }
+sha2 = "0.11"
+base64 = "0.22"
+sysinfo = { version = "0.40.5", default-features = false, features = ["system"] }
+
+[profile.release]
+# small binary, little memory: optimize for size, one codegen unit, full LTO
+opt-level = "s"
+strip = true
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+
+[patch."https://github.com/bedrock-crustaceans/nethernet"]
+nethernet = { path = "vendor/nethernet/nethernet" }
+nethernet-tokio = { path = "vendor/nethernet/nethernet-tokio" }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"

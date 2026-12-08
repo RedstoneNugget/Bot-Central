@@ -1,0 +1,24 @@
+[package]
+name = "bedrock_addon_family_block_client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[dependencies]
+bedrock_addon_core = { path = "../../core" }
+bedrock_addon_json = { path = "../../json" }
+indexmap = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+bedrock_addon_core = { path = "../../core", features = ["test-cost"] }
+bedrock_addon_test_support = { path = "../../test_support" }
+# The bytes of a walked file, for the tests that read a pack's file through the loader.
+bytes = { workspace = true }

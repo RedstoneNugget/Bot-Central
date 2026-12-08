@@ -1,0 +1,345 @@
+## "{\"a\":1}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## "{\"a\":\"\\q\"}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "{\"a\":\"\\u12\"}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "{\"a\":\"\\u12"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "{\"a\":\"abc"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "{\"a\":\"x\\\\\",\"b\":2}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## "{\"a\":\"\\/\\b\\f\\n\\r\\t\\u00e9\"}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## "{\"a\":1 /* x"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "{\"a\":1} /* x"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## "{\"a\":\u{c}1}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "{\"a\":1}\u{c}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## "\u{c}{\"a\":1}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "{\"a\":\u{a0}1}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "\u{a0}{\"a\":1}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "{\"a\":[1}]"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "[}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "]]]{"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "\"str\""
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## "12 garbage"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## "-"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "1.5e+"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "nul"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "{\"a\":1} trailing"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## "// c\n{\"a\":1}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## "/* c */ {\"a\":1}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## "/* c */ [1]"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## "{\"a/b\":1,\"c~d\":{\"e\":[0,1e39]}}"
+clamp_tokens      Some("{\"a/b\":1,\"c~d\":{\"e\":[0,3.4028235e38]}}") [Info root/c~0d/e/1@33+4]
+clamp_tokens(a)   Some("{\"a/b\":1,\"c~d\":{\"e\":[0,3.4028235e38]}}") [Info root/c~0d/e/1@33+4]
+clamp_double      None []
+clamp_text        Some("{\"a/b\":1,\"c~d\":{\"e\":[0,3.4028235e38]}}") [Info root/c~0d/e/1@33+4]
+clamp_non_finite  []
+## "{\"a\":1,\"a\":2}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## "{\"a\\u0062\":1,\"ab\":2}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## "{\"a\":{\"b\":1,\"b\":2},\"a\":{\"c\":3,\"c\":4}}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## "{\"k\":{\"a\":1,\"a\":2},\"k\":3}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## "{\"a\":1,\"a\":2,\"b\":tru}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "{\"a\":tru,\"a\":2}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "{\"a\":[1,2,],}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## "{,,\"a\":1}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "{\"a\" 1}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "{\"a\":1 \"b\":2}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## ""
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "   "
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "// only"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "/* only"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "/* only */"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "[ /* c */ ]"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## "[ // c\n ]"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## "[ ]"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## "[\u{a0}]"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "[\"[ ]\", 1]"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## "{\"a\":1e999,\"b\":-1e400,\"c\":\"1e999\"}"
+clamp_tokens      Some("{\"a\":3.4028235e38,\"b\":-3.4028235e38,\"c\":\"1e999\"}") [Info root/a@15+5, Info root/b@25+6]
+clamp_tokens(a)   Some("{\"a\":3.4028235e38,\"b\":-3.4028235e38,\"c\":\"1e999\"}") [Info root/a@15+5, Info root/b@25+6]
+clamp_double      Some("{\"a\":1.7976931348623157e308,\"b\":-1.7976931348623157e308,\"c\":\"1e999\"}") [Info root/a@15+5, Info root/b@25+6]
+clamp_text        Some("{\"a\":3.4028235e38,\"b\":-3.4028235e38,\"c\":\"1e999\"}") [Info root/a@15+5, Info root/b@25+6]
+clamp_non_finite  ["a@15+5", "b@25+6"]
+## "{\"a\":1e39,\"a\":2}"
+clamp_tokens      Some("{\"a\":3.4028235e38,\"a\":2}") []
+clamp_tokens(a)   Some("{\"a\":3.4028235e38,\"a\":2}") []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## "{\"a\":2,\"a\":1e39}"
+clamp_tokens      Some("{\"a\":2,\"a\":3.4028235e38}") [Info root/a@21+4]
+clamp_tokens(a)   Some("{\"a\":2,\"a\":3.4028235e38}") [Info root/a@21+4]
+clamp_double      None []
+clamp_text        Some("{\"a\":2,\"a\":3.4028235e38}") [Info root/a@21+4]
+clamp_non_finite  []
+## "{\"a\":1e39,\"b\":{\"c\":-1e39},\"a\":3e39}"
+clamp_tokens      Some("{\"a\":3.4028235e38,\"b\":{\"c\":-3.4028235e38},\"a\":3.4028235e38}") [Info root/b/c@29+5, Info root/a@40+4]
+clamp_tokens(a)   Some("{\"a\":3.4028235e38,\"b\":{\"c\":-3.4028235e38},\"a\":3.4028235e38}") [Info root/b/c@29+5, Info root/a@40+4]
+clamp_double      None []
+clamp_text        Some("{\"a\":1e39,\"b\":{\"c\":-3.4028235e38},\"a\":3.4028235e38}") [Info root/a@40+4, Info root/b/c@29+5]
+clamp_non_finite  []
+## "{\"a\":{\"x\":1e39},\"a\":{\"y\":2e39}}"
+clamp_tokens      Some("{\"a\":{\"x\":3.4028235e38},\"a\":{\"y\":3.4028235e38}}") [Info root/a/y@35+4]
+clamp_tokens(a)   Some("{\"a\":{\"x\":3.4028235e38},\"a\":{\"y\":3.4028235e38}}") [Info root/a/y@35+4]
+clamp_double      None []
+clamp_text        Some("{\"a\":{\"x\":1e39},\"a\":{\"y\":3.4028235e38}}") [Info root/a/x@-, Info root/a/y@35+4]
+clamp_non_finite  []
+## "{\"b\":1e39,\"a\":1e39,\"b\":2e39}"
+clamp_tokens      Some("{\"b\":3.4028235e38,\"a\":3.4028235e38,\"b\":3.4028235e38}") [Info root/a@24+4, Info root/b@33+4]
+clamp_tokens(a)   Some("{\"b\":3.4028235e38,\"a\":3.4028235e38,\"b\":3.4028235e38}") [Info root/a@24+4, Info root/b@33+4]
+clamp_double      None []
+clamp_text        Some("{\"b\":1e39,\"a\":3.4028235e38,\"b\":3.4028235e38}") [Info root/b@33+4, Info root/a@24+4]
+clamp_non_finite  []
+## "[1e39,[-1e39],{\"a\\\"b\":1e39}]"
+clamp_tokens      Some("[3.4028235e38,[-3.4028235e38],{\"a\\\"b\":3.4028235e38}]") [Info root/0@11+4, Info root/1/0@17+5, Info root/2/a"b@32+4]
+clamp_tokens(a)   Some("[3.4028235e38,[-3.4028235e38],{\"a\\\"b\":3.4028235e38}]") [Info root/0@11+4, Info root/1/0@17+5, Info root/2/a"b@32+4]
+clamp_double      None []
+clamp_text        Some("[3.4028235e38,[-3.4028235e38],{\"a\\\"b\":3.4028235e38}]") [Info root/0@11+4, Info root/1/0@17+5, Info root/2/a"b@32+4]
+clamp_non_finite  []
+## "{\"a\": \"]}\" // [\n, \"b\": 1}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## "{\"a\":[[[\"\\q\"]]]}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "[[\"\\q\",[[[[]]]]]]"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+(no value)
+## "{\"a\":{\"b\":{\"c\":{\"d\":1}}}}"
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## 128 levels
+## 129 levels
+## 129 levels after a bad escape
+## 129 levels in a comment
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## 129 levels in a string
+clamp_tokens      None []
+clamp_tokens(a)   None []
+clamp_double      None []
+clamp_text        None []
+clamp_non_finite  []
+## 129 levels after the root
+## 128 objects
+## 129 objects
+## duplicate at 127 levels
+## duplicate at 128 levels

@@ -1,0 +1,17 @@
+error: this code is what a broken bound is told as: the field needs a low bound (`min` or `above`)
+  --> tests/ui/schema/bound_rules.rs:10:14
+   |
+10 |     #[schema(low_code = low())]
+   |              ^^^^^^^^
+
+error: this code is what a broken bound is told as: the field needs a low bound (`min` or `above`)
+  --> tests/ui/schema/bound_rules.rs:12:23
+   |
+12 |     #[schema(max = 5, low_code = low())]
+   |                       ^^^^^^^^
+
+error: `kept` says the game keeps a value that breaks a bound: the field states none
+  --> tests/ui/schema/bound_rules.rs:14:14
+   |
+14 |     #[schema(kept)]
+   |              ^^^^

@@ -1,0 +1,37 @@
+error: `finite` applies to an `f32` or `f64` field (or an `Option` of one)
+  --> tests/ui/schema/member_rules.rs:11:14
+   |
+11 |     #[schema(finite)]
+   |              ^^^^^^
+
+error: `missing` words a member the document must write: an `Option` field (without `required`) or one with a `default` is never missing
+  --> tests/ui/schema/member_rules.rs:13:14
+   |
+13 |     #[schema(missing = codes::INVALID_VALUE)]
+   |              ^^^^^^^
+
+error: `missing` words a member the document must write: an `Option` field (without `required`) or one with a `default` is never missing
+  --> tests/ui/schema/member_rules.rs:15:27
+   |
+15 |     #[schema(default = 1, missing = codes::INVALID_VALUE)]
+   |                           ^^^^^^^
+
+error: a member's code or rule is for a field that reads one member: a flattened field or an `UnknownMembers` one has none
+  --> tests/ui/schema/member_rules.rs:17:23
+   |
+17 |     #[schema(flatten, wrong_type = codes::INVALID_VALUE)]
+   |                       ^^^^^^^^^^
+
+error: `string_only` is a string enum's key: a struct has no names to read
+  --> tests/ui/schema/member_rules.rs:22:10
+   |
+22 | #[schema(string_only)]
+   |          ^^^^^^^^^^^
+
+warning: unused import: `bedrock_addon_core::diagnostic::codes`
+ --> tests/ui/schema/member_rules.rs:1:5
+  |
+1 | use bedrock_addon_core::diagnostic::codes;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default

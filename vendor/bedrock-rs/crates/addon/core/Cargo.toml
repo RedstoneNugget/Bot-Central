@@ -1,0 +1,49 @@
+[package]
+name = "bedrock_addon_core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+# The load-time Molang compile check.
+molang = ["molang/compiler", "molang/stdlib", "molang/cache"]
+# The cost-test protocol (`bedrock_addon_core::test_cost`), for dev-dependencies only: it reads the
+# clock, which the library never does. The crate's own tests have it without the feature.
+test-cost = []
+
+[dependencies]
+thiserror = { workspace = true }
+indexmap = { workspace = true }
+bytes = { workspace = true }
+uuid = { workspace = true }
+# Always built with `version`, `json`, `hash`, `catalog` and `ops`.
+molang = { workspace = true }
+semver = { workspace = true }
+# The derives, re-exported beside the traits of the same names in `schema`.
+bedrock_addon_macros = { path = "../macros" }
+# The game's tables, re-exported as `vanilla` and indexed by `vanilla::GeneratedBuiltIns`.
+bedrock_addon_vanilla = { path = "../vanilla" }
+# The JSON layer: the path, the encode error and the write style, the nesting limit, the stack
+# of a recursive walk, and the writer; re-exported at the paths core had them. `molang` writes
+# the molang crate's types.
+bedrock_addon_json = { path = "../json", features = ["molang"] }
+
+[dev-dependencies]
+# The integration tests reach `test_cost` through the library, with the feature on.
+bedrock_addon_core = { path = ".", features = ["test-cost"] }
+# The tests' helpers (a dev-only cycle: test_support depends on core). Only `tests/` may use
+# it: a unit test in `src` is built in a second core whose types are not test_support's.
+bedrock_addon_test_support = { path = "../test_support" }
+# `benches/writer.rs`: the writer bench.
+criterion = { workspace = true }
+
+[[bench]]
+name = "writer"
+harness = false

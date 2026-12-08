@@ -1,0 +1,36 @@
+[package]
+name = "bedrock_addon_storage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+# Both on by default, so `cargo nextest run -p bedrock_addon_storage` runs every test;
+# `bedrock_addon` takes the crate with `default-features = false` and forwards its own two.
+default = ["zip", "encrypted"]
+zip = ["dep:zip"]                                       # in-memory decoding and encoding of .mcpack/.zip/.mcaddon/.mctemplate
+encrypted = ["zip", "dep:aes", "dep:cfb8", "dep:ctr"]   # marketplace content keys
+
+[dependencies]
+bedrock_addon_core = { path = "../core" }
+bedrock_addon_json = { path = "../json" }
+brarchive = { workspace = true }
+bytes = { workspace = true }
+thiserror = { workspace = true }
+zip = { workspace = true, optional = true }
+aes = { workspace = true, optional = true }
+cfb8 = { workspace = true, optional = true }
+ctr = { workspace = true, optional = true }
+
+[dev-dependencies]
+# The cost test of the MCB reader (`test_cost`).
+bedrock_addon_core = { path = "../core", features = ["test-cost"] }
+# The fixture folders and the skip line the tests share with the other add-on crates.
+bedrock_addon_test_support = { path = "../test_support" }

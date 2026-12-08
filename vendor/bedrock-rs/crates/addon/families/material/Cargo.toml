@@ -1,0 +1,23 @@
+[package]
+name = "bedrock_addon_family_material"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[dependencies]
+bedrock_addon_core = { path = "../../core" }
+bytes = { workspace = true }
+bedrock_addon_json = { path = "../../json" }
+indexmap = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+bedrock_addon_core = { path = "../../core", features = ["test-cost"] }
+bedrock_addon_test_support = { path = "../../test_support" }
